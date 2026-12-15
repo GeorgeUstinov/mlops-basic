@@ -1,0 +1,40 @@
+stages:
+  filter:
+    cmd: >-
+      uv run --locked python -m mlops_basic.chem_pipeline.filter
+      --min-mass-g ${filter.min_mass_g}
+    deps:
+      - data/raw/solutions.csv
+      - src/mlops_basic/chem_pipeline/filter.py
+      - src/mlops_basic/chem_pipeline/csv_io.py
+      - src/mlops_basic/chem_pipeline/generate.py
+    params:
+      - filter.min_mass_g
+    outs:
+      - data/processed/filtered.csv
+
+  calculate:
+    cmd: uv run --locked python -m mlops_basic.chem_pipeline.calculate
+    deps:
+      - data/processed/filtered.csv
+      - src/mlops_basic/chem_pipeline/calculate.py
+      - src/mlops_basic/chem_pipeline/csv_io.py
+      - src/mlops_basic/chem_pipeline/generate.py
+      - src/mlops_basic/mass_fraction.py
+      - src/mlops_basic/molality.py
+    outs:
+      - data/processed/calculated.csv
+
+  summarize:
+    cmd: >-
+      uv run --locked python -m mlops_basic.chem_pipeline.summarize
+      --decimal-places ${summary.decimal_places}
+    deps:
+      - data/processed/calculated.csv
+      - src/mlops_basic/chem_pipeline/summarize.py
+      - src/mlops_basic/chem_pipeline/csv_io.py
+    params:
+      - summary.decimal_places
+    metrics:
+      - metrics/chemistry.json:
+          cache: false

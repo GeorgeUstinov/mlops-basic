@@ -1,0 +1,86 @@
+schema: '2.0'
+stages:
+  filter:
+    cmd: uv run --locked python -m mlops_basic.chem_pipeline.filter --min-mass-g
+      10.0
+    deps:
+    - path: data/raw/solutions.csv
+      hash: md5
+      md5: 9979433176b3872a5ab2ce9170faab5d
+      size: 402
+    - path: src/mlops_basic/chem_pipeline/csv_io.py
+      hash: md5
+      md5: 62edb25210cbd327cfeae7918ef1950d
+      size: 654
+    - path: src/mlops_basic/chem_pipeline/filter.py
+      hash: md5
+      md5: 82114bf0a0a5636537c2151b788502c5
+      size: 810
+    - path: src/mlops_basic/chem_pipeline/generate.py
+      hash: md5
+      md5: 0b6615c628f128b833d9bbd2f1ce63d6
+      size: 1177
+    params:
+      params.yaml:
+        filter.min_mass_g: 10.0
+    outs:
+    - path: data/processed/filtered.csv
+      hash: md5
+      md5: c49baa70d357b114e01425e3e2b8816b
+      size: 291
+  calculate:
+    cmd: uv run --locked python -m mlops_basic.chem_pipeline.calculate
+    deps:
+    - path: data/processed/filtered.csv
+      hash: md5
+      md5: c49baa70d357b114e01425e3e2b8816b
+      size: 291
+    - path: src/mlops_basic/chem_pipeline/calculate.py
+      hash: md5
+      md5: 411b136ac9e540d7ec7245e5a0e9ded6
+      size: 1423
+    - path: src/mlops_basic/chem_pipeline/csv_io.py
+      hash: md5
+      md5: 62edb25210cbd327cfeae7918ef1950d
+      size: 654
+    - path: src/mlops_basic/chem_pipeline/generate.py
+      hash: md5
+      md5: 0b6615c628f128b833d9bbd2f1ce63d6
+      size: 1177
+    - path: src/mlops_basic/mass_fraction.py
+      hash: md5
+      md5: e297f70c538668a0f1a0f257682cad3c
+      size: 1653
+    - path: src/mlops_basic/molality.py
+      hash: md5
+      md5: 8e9dd69bbc355040060e93ae82f19377
+      size: 1904
+    outs:
+    - path: data/processed/calculated.csv
+      hash: md5
+      md5: 57c2f97ae6fcaa591f15d1c319f465c7
+      size: 602
+  summarize:
+    cmd: uv run --locked python -m mlops_basic.chem_pipeline.summarize 
+      --decimal-places 4
+    deps:
+    - path: data/processed/calculated.csv
+      hash: md5
+      md5: 57c2f97ae6fcaa591f15d1c319f465c7
+      size: 602
+    - path: src/mlops_basic/chem_pipeline/csv_io.py
+      hash: md5
+      md5: 62edb25210cbd327cfeae7918ef1950d
+      size: 654
+    - path: src/mlops_basic/chem_pipeline/summarize.py
+      hash: md5
+      md5: 31bf00ae5b730904e25ab931581af2cf
+      size: 1300
+    params:
+      params.yaml:
+        summary.decimal_places: 4
+    outs:
+    - path: metrics/chemistry.json
+      hash: md5
+      md5: 0750d3af03b1e62a75c1f84b0fdcca55
+      size: 103
