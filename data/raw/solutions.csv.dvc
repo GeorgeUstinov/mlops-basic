@@ -1,0 +1,5 @@
+outs:
+- md5: 9979433176b3872a5ab2ce9170faab5d
+  size: 402
+  hash: md5
+  path: solutions.csv
