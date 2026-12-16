@@ -20,4 +20,5 @@ htmlcov/
 .idea/
 
 # Local configuration
-.env
+.env/data/docking/original.csv
+/artifacts/docking/
