@@ -1,0 +1,29 @@
+{
+  "model_name": "docking-score-onnx",
+  "versions": [
+    {
+      "configuration": "baseline",
+      "version": "1",
+      "source_run_id": "2cf222c4123b48d2844765561e6b16bc",
+      "validation_rmse": 0.49278050983447635
+    },
+    {
+      "configuration": "small_mlp",
+      "version": "2",
+      "source_run_id": "76b9bdb9425544c9acc119578ec1326a",
+      "validation_rmse": 0.4982026249316408
+    }
+  ],
+  "champion": {
+    "configuration": "baseline",
+    "version": "1",
+    "source_run_id": "2cf222c4123b48d2844765561e6b16bc",
+    "validation_rmse": 0.49278050983447635
+  },
+  "candidate": {
+    "configuration": "small_mlp",
+    "version": "2",
+    "source_run_id": "76b9bdb9425544c9acc119578ec1326a",
+    "validation_rmse": 0.4982026249316408
+  }
+}

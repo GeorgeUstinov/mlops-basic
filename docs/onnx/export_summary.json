@@ -1,0 +1,32 @@
+[
+  {
+    "name": "baseline",
+    "run_id": "2cf222c4123b48d2844765561e6b16bc",
+    "validation_rmse": 0.49278050983447635,
+    "onnx_size_bytes": 1104273,
+    "molecules_checked": 949,
+    "batch_differences": {
+      "1": 0.0,
+      "8": 0.0,
+      "64": 4.76837158203125e-07,
+      "949": 9.5367431640625e-07
+    },
+    "max_absolute_difference": 9.5367431640625e-07,
+    "parity_passed": true
+  },
+  {
+    "name": "small_mlp",
+    "run_id": "76b9bdb9425544c9acc119578ec1326a",
+    "validation_rmse": 0.4982026249316408,
+    "onnx_size_bytes": 281731,
+    "molecules_checked": 949,
+    "batch_differences": {
+      "1": 0.0,
+      "8": 0.0,
+      "64": 0.0,
+      "949": 4.76837158203125e-07
+    },
+    "max_absolute_difference": 4.76837158203125e-07,
+    "parity_passed": true
+  }
+]
