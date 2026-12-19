@@ -3,3 +3,12 @@ filter:
 
 summary:
   decimal_places: 4
+
+docking:
+  hidden_dim: 128
+  dropout: 0.2
+  learning_rate: 0.001
+  batch_size: 64
+  epochs: 100
+  patience: 10
+  seed: 42

@@ -38,3 +38,36 @@ stages:
     metrics:
       - metrics/chemistry.json:
           cache: false
+
+  train_docking:
+    cmd: >-
+      uv run --locked python -m mlops_basic.docking.dvc_train
+      --hidden-dim ${docking.hidden_dim}
+      --dropout ${docking.dropout}
+      --lr ${docking.learning_rate}
+      --batch-size ${docking.batch_size}
+      --epochs ${docking.epochs}
+      --patience ${docking.patience}
+      --seed ${docking.seed}
+    deps:
+      - data/docking/molecules.csv
+      - src/mlops_basic/docking/features.py
+      - src/mlops_basic/docking/data.py
+      - src/mlops_basic/docking/model.py
+      - src/mlops_basic/docking/train.py
+      - src/mlops_basic/docking/dvc_train.py
+      - pyproject.toml
+      - uv.lock
+    params:
+      - docking.hidden_dim
+      - docking.dropout
+      - docking.learning_rate
+      - docking.batch_size
+      - docking.epochs
+      - docking.patience
+      - docking.seed
+    outs:
+      - artifacts/docking/dvc
+    metrics:
+      - metrics/docking.json:
+          cache: false
