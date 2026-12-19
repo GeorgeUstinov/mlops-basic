@@ -1,0 +1,18 @@
+{
+  "hidden_dim": 16,
+  "n_parameters": 33121,
+  "batch_size": 64,
+  "cpu_threads": 2,
+  "n_train": 4433,
+  "epoch_times_seconds": [
+    0.0654332360004446,
+    0.06965263900019636,
+    0.0674176070001522
+  ],
+  "mean_epoch_time_seconds": 0.06750116066693106,
+  "molecules_per_second": 65672.94482347672,
+  "initial_rss_mib": 247.23828125,
+  "data_rss_mib": 405.515625,
+  "warmup_rss_mib": 467.5859375,
+  "sampled_peak_rss_mib": 467.5859375
+}
