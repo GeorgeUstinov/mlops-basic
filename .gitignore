@@ -22,3 +22,11 @@ htmlcov/
 # Local configuration
 .env/data/docking/original.csv
 /artifacts/docking/
+
+/data/docking/original.csv
+
+# MLflow
+/mlflow.db
+/mlflow.db-*
+/mlruns/
+/mlartifacts/
