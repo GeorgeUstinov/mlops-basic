@@ -109,3 +109,34 @@ jobs:
           print('ONNX Runtime:', onnxruntime.__version__)
           print('All checks passed!')
           "
+  helm:
+    name: Helm chart validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install Helm
+        run: |
+          cd "$(mktemp -d)"
+          curl -fsSLO https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz
+          curl -fsSLO https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz.sha256sum
+          sha256sum -c helm-v4.3.3-linux-amd64.tar.gz.sha256sum
+          tar -xzf helm-v4.3.3-linux-amd64.tar.gz
+          sudo install -m 755 linux-amd64/helm /usr/local/bin/helm
+
+      - name: Validate Helm chart
+        run: |
+          helm lint helm/docking-serve
+
+          helm lint helm/docking-serve \
+            -f helm/docking-serve/test-values.yaml
+
+          helm template docking-serve helm/docking-serve > /dev/null
+
+          helm template docking-serve helm/docking-serve \
+            -f helm/docking-serve/test-values.yaml > /dev/null

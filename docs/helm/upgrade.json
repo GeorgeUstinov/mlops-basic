@@ -1,0 +1,11 @@
+{
+  "health": 200,
+  "version": "helm-test",
+  "without_key": 401,
+  "with_key": 200,
+  "two_molecules": 422,
+  "predictions": [
+    -7.980104446411133
+  ],
+  "model_sha256": "1f95f7e89778257c06369a7db586e90b70ed0193266e4c8565a82a50bacb9dd2"
+}

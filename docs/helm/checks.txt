@@ -1,0 +1,70 @@
+==> Linting helm/docking-serve
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+==> Linting helm/docking-serve
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+namespace/docking-helm-713347bd created
+secret/docking-secret created
+NAME: docking-serve
+LAST DEPLOYED: Sun Dec 20 04:58:46 2026
+NAMESPACE: docking-helm-713347bd
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+deployment "docking-serve" successfully rolled out
+{
+  "health": 200,
+  "version": "helm-v1",
+  "without_key": 401,
+  "with_key": 200,
+  "two_molecules": 200,
+  "predictions": [
+    -7.980104446411133
+  ],
+  "model_sha256": "1f95f7e89778257c06369a7db586e90b70ed0193266e4c8565a82a50bacb9dd2"
+}
+Release "docking-serve" has been upgraded. Happy Helming!
+NAME: docking-serve
+LAST DEPLOYED: Sun Dec 20 04:59:02 2026
+NAMESPACE: docking-helm-713347bd
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+deployment "docking-serve" successfully rolled out
+{
+  "health": 200,
+  "version": "helm-test",
+  "without_key": 401,
+  "with_key": 200,
+  "two_molecules": 422,
+  "predictions": [
+    -7.980104446411133
+  ],
+  "model_sha256": "1f95f7e89778257c06369a7db586e90b70ed0193266e4c8565a82a50bacb9dd2"
+}
+Rollback was a success! Happy Helming!
+deployment "docking-serve" successfully rolled out
+{
+  "health": 200,
+  "version": "helm-v1",
+  "without_key": 401,
+  "with_key": 200,
+  "two_molecules": 200,
+  "predictions": [
+    -7.980104446411133
+  ],
+  "model_sha256": "1f95f7e89778257c06369a7db586e90b70ed0193266e4c8565a82a50bacb9dd2"
+}
+Install: PASSED
+Upgrade: PASSED
+Rollback: PASSED
+Model persistence: PASSED
+Release history: PASSED
+release "docking-serve" uninstalled
+namespace "docking-helm-713347bd" deleted
+All Helm checks passed!

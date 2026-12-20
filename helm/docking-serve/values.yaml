@@ -1,0 +1,28 @@
+replicaCount: 2
+
+image:
+  repository: docking-serve
+  tag: local
+  pullPolicy: IfNotPresent
+
+seedImage: docking-serve:v1
+
+modelVersion: helm-v1
+maxBatch: 64
+
+existingSecret: docking-secret
+
+service:
+  port: 80
+
+storage:
+  size: 64Mi
+  storageClassName: standard
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 384Mi

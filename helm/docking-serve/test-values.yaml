@@ -1,0 +1,4 @@
+replicaCount: 1
+
+modelVersion: helm-test
+maxBatch: 1
