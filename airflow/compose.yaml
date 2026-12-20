@@ -1,0 +1,28 @@
+name: docking-airflow
+
+services:
+  airflow:
+    image: apache/airflow:2.11.0-python3.12
+
+    user: "${AIRFLOW_UID:-50000}:0"
+
+    command: standalone
+
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
+      AIRFLOW_CONN_FS_DEFAULT: '{"conn_type":"fs","extra":{"path":"/opt/airflow/input"}}'
+
+    ports:
+      - "127.0.0.1:8085:8080"
+
+    volumes:
+      - airflow-home:/opt/airflow
+      - ./dags:/opt/airflow/dags:ro
+      - ../data/docking/molecules.csv:/opt/airflow/input/molecules.csv:ro
+      - ../artifacts/docking/airflow:/opt/airflow/output
+
+volumes:
+  airflow-home:

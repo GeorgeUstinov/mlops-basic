@@ -50,3 +50,6 @@ dev = [
 
 [tool.uv.sources]
 torch = { index = "pytorch-cpu" }
+
+[tool.ty.src]
+exclude = ["airflow/dags/"]

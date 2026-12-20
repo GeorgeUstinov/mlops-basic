@@ -1,0 +1,23 @@
+{
+  "dag_id": "docking_etl",
+  "dag_state": "success",
+  "tasks": {
+    "wait_for_file": "success",
+    "extract": "success",
+    "transform": "success",
+    "load": "success"
+  },
+  "summary": {
+    "input_rows": 6333,
+    "output_rows": 6333,
+    "invalid_rows": 0,
+    "duplicates_removed": 0,
+    "min_docking_score": -10.6,
+    "max_docking_score": -7.0,
+    "mean_docking_score": -7.558863729669983,
+    "std_docking_score": 0.5487065987693552,
+    "input_sha256": "b97086f87a18b290763bcdaf445fb1e8ee2f5896bfa1af539b2e8fc38cda2ba4",
+    "output_sha256": "e5239d7aaaf671eb3ffc4463a8f8d112048c78ec418effeac106e804ca7a667e"
+  },
+  "data_validation": "PASSED"
+}
