@@ -1,0 +1,43 @@
+{
+  "namespace": "docking-hw12-eac2d2bb",
+  "initial": {
+    "health": 200,
+    "version": "pvc-v1",
+    "without_key": 401,
+    "with_key": 200,
+    "two_molecules": 200,
+    "predictions": [
+      -7.980104446411133
+    ],
+    "model_sha256": "1f95f7e89778257c06369a7db586e90b70ed0193266e4c8565a82a50bacb9dd2"
+  },
+  "config_changed": {
+    "health": 200,
+    "version": "hw12-limited",
+    "without_key": 401,
+    "with_key": 200,
+    "two_molecules": 422,
+    "predictions": [
+      -7.980104446411133
+    ],
+    "model_sha256": "1f95f7e89778257c06369a7db586e90b70ed0193266e4c8565a82a50bacb9dd2"
+  },
+  "after_recreation": {
+    "health": 200,
+    "version": "hw12-limited",
+    "without_key": 401,
+    "with_key": 200,
+    "two_molecules": 422,
+    "predictions": [
+      -7.980104446411133
+    ],
+    "model_sha256": "1f95f7e89778257c06369a7db586e90b70ed0193266e4c8565a82a50bacb9dd2"
+  },
+  "pvc_phase": "Bound",
+  "same_persistent_volume": true,
+  "same_model_sha256": true,
+  "requested_replicas": 5,
+  "available_replicas": 4,
+  "quota_rejection": "Error creating: pods \"docking-serve-f7d4cd45c-8r7cg\" is forbidden: exceeded quota: docking-quota, requested: limits.cpu=500m,limits.memory=384Mi,pods=1,requests.cpu=100m,requests.memory=128Mi, used: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi, limited: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi",
+  "namespace_deleted": true
+}

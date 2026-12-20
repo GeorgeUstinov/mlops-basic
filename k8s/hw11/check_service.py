@@ -1,11 +1,15 @@
 import hashlib
 import json
+import os
 import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
 
-URL = "http://docking-serve"
+URL = os.getenv(
+    "CHECK_URL",
+    "http://docking-serve",
+)
 
 
 def request(
