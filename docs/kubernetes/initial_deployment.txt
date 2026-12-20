@@ -1,0 +1,12 @@
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/docking-serve   3/3     3            3           5m30s
+
+NAME                                READY   STATUS    RESTARTS   AGE
+pod/docking-client                  1/1     Running   0          4m50s
+pod/docking-serve-79fd4bc5d-7qh9f   1/1     Running   0          5m30s
+pod/docking-serve-79fd4bc5d-k22tr   1/1     Running   0          5m30s
+pod/docking-serve-79fd4bc5d-lknvz   1/1     Running   0          5m30s
+
+NAME                    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/docking-serve   ClusterIP   10.96.234.152   <none>        80/TCP    5m30s
+service/kubernetes      ClusterIP   10.96.0.1       <none>        443/TCP   7m30s
