@@ -1,0 +1,18 @@
+{
+  "train": {
+    "disk_usage_mb": 1800,
+    "content_size_mb": 397,
+    "first_build_seconds": 173.47,
+    "cached_build_seconds": 26.61,
+    "pytorch_installed": true
+  },
+  "serve": {
+    "disk_usage_mb": 531,
+    "content_size_mb": 133,
+    "first_build_seconds": 45.33,
+    "cached_build_seconds": 1.0,
+    "pytorch_installed": false,
+    "mlflow_installed": false,
+    "dvc_installed": false
+  }
+}

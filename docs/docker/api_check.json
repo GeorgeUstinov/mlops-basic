@@ -1,0 +1,27 @@
+{
+  "health": {
+    "status": "ok",
+    "version": "baseline-v1"
+  },
+  "smiles": [
+    "CCO",
+    "CC(=O)O",
+    "c1ccccc1"
+  ],
+  "local_predictions": [
+    -7.980104446411133,
+    -7.889374732971191,
+    -7.854846000671387
+  ],
+  "container_response": {
+    "predictions": [
+      -7.980104446411133,
+      -7.889374732971191,
+      -7.854846000671387
+    ],
+    "count": 3,
+    "model_version": "baseline-v1"
+  },
+  "max_absolute_difference": 0.0,
+  "parity_passed": true
+}

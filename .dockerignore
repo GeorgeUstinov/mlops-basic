@@ -1,0 +1,15 @@
+**
+
+!docker/
+!docker/**
+
+!src/
+!src/**
+
+!data/
+!data/docking/
+!data/docking/molecules.csv
+
+**/__pycache__
+**/*.pyc
+**/.venv

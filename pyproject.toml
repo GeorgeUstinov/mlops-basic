@@ -5,6 +5,7 @@ description = "Homework for the MLOps Basics course"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "fastapi>=0.168.1",
     "mlflow>=3.18.1",
     "numpy>=2.5.5",
     "onnx>=1.24.0",
@@ -13,6 +14,7 @@ dependencies = [
     "rdkit>=2026.9.3",
     "scikit-learn>=1.10.0",
     "torch>=2.15.0",
+    "uvicorn>=0.57.0",
 ]
 
 [project.scripts]
@@ -36,6 +38,7 @@ select = ["E", "F", "I", "UP"]
 [dependency-groups]
 dev = [
     "dvc>=3.67.1",
+    "httpx>=0.29.0",
     "hypothesis>=6.175.0",
     "matplotlib>=3.11.2",
     "psutil>=7.2.2",

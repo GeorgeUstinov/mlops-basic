@@ -95,8 +95,8 @@ stages:
       size: 313344
     - path: pyproject.toml
       hash: md5
-      md5: db940478e4bb6a9fcde7e5a972505709
-      size: 945
+      md5: 6133924c32709bffa3b2aefaa44dc711
+      size: 1013
     - path: src/mlops_basic/docking/data.py
       hash: md5
       md5: 2680691f7c3225aac99474f95af61860
@@ -119,8 +119,8 @@ stages:
       size: 7895
     - path: uv.lock
       hash: md5
-      md5: 7bc664a6a4e98d2bd2367ec14744cab8
-      size: 293692
+      md5: 6954c63f75cf0c35de7156870e94518f
+      size: 295484
     params:
       params.yaml:
         docking.batch_size: 64
@@ -133,7 +133,7 @@ stages:
     outs:
     - path: artifacts/docking/dvc
       hash: md5
-      md5: 1632bdc49b171427622f84454e09cad5.dir
+      md5: ed7ac0b1a04a935ef41ac41e217eb8f4.dir
       size: 1092949
       nfiles: 2
     - path: metrics/docking.json

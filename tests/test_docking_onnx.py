@@ -4,12 +4,14 @@ import numpy as np
 import onnx
 import pytest
 import torch
+from fastapi.testclient import TestClient
 
 from mlops_basic.docking.features import N_FEATURES
 from mlops_basic.docking.inference import DockingPredictor
 from mlops_basic.docking.model import DockingMLP
 from mlops_basic.docking.onnx_export import export_checkpoint
 from mlops_basic.docking.onnx_inference import ONNXDockingPredictor
+from mlops_basic.docking.serve import app
 
 
 @pytest.fixture(scope="module")
@@ -146,3 +148,134 @@ def test_nonfinite_features(
 
     with pytest.raises(ValueError):
         predictor.predict_features(features)
+
+
+@pytest.fixture
+def api_environment(
+    exported_models: tuple[Path, Path],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _, onnx_path = exported_models
+
+    monkeypatch.setenv("MODEL_PATH", str(onnx_path))
+    monkeypatch.setenv("MODEL_VERSION", "test-v1")
+    monkeypatch.setenv("MAX_BATCH", "2")
+    monkeypatch.delenv("API_KEY", raising=False)
+    monkeypatch.delenv("API_KEY_FILE", raising=False)
+
+
+def test_api_health(api_environment: None) -> None:
+    with TestClient(app) as client:
+        response = client.get("/health")
+
+        assert response.status_code == 200
+        assert response.json() == {
+            "status": "ok",
+            "version": "test-v1",
+        }
+
+
+def test_api_predict(
+    api_environment: None,
+    exported_models: tuple[Path, Path],
+) -> None:
+    _, onnx_path = exported_models
+    smiles = ["CCO", "CC(=O)O"]
+
+    predictor = ONNXDockingPredictor(onnx_path)
+    expected = predictor.predict_many(smiles)
+
+    with TestClient(app) as client:
+        response = client.post(
+            "/predict",
+            json={"smiles": smiles},
+        )
+
+        assert response.status_code == 200
+
+        result = response.json()
+
+        assert result["count"] == 2
+        assert result["model_version"] == "test-v1"
+
+        np.testing.assert_allclose(
+            result["predictions"],
+            expected,
+            atol=1e-5,
+            rtol=0,
+        )
+
+
+@pytest.mark.parametrize(
+    "smiles",
+    [
+        [],
+        ["invalid_smiles"],
+        ["CCO", "CCN", "CCC"],
+    ],
+)
+def test_api_invalid_batch(
+    api_environment: None,
+    smiles: list[str],
+) -> None:
+    with TestClient(app) as client:
+        response = client.post(
+            "/predict",
+            json={"smiles": smiles},
+        )
+
+        assert response.status_code == 422
+
+
+@pytest.mark.parametrize("source", ["env", "file"])
+def test_api_authentication(
+    api_environment: None,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    source: str,
+) -> None:
+    key = "test-api-key"
+
+    if source == "env":
+        monkeypatch.setenv("API_KEY", key)
+    else:
+        key_path = tmp_path / "api-key"
+        key_path.write_text(key, encoding="utf-8")
+        monkeypatch.setenv("API_KEY_FILE", str(key_path))
+
+    with TestClient(app) as client:
+        payload = {"smiles": ["CCO"]}
+
+        response = client.post(
+            "/predict",
+            json=payload,
+        )
+        assert response.status_code == 401
+
+        response = client.post(
+            "/predict",
+            json=payload,
+            headers={"X-API-Key": "wrong-key"},
+        )
+        assert response.status_code == 401
+
+        response = client.post(
+            "/predict",
+            json=payload,
+            headers={"X-API-Key": key},
+        )
+        assert response.status_code == 200
+
+
+def test_api_invalid_configuration(
+    api_environment: None,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("MAX_BATCH", "0")
+
+    with pytest.raises(
+        ValueError,
+        match="MAX_BATCH must be positive",
+    ):
+        with TestClient(app):
+            pass
