@@ -1,0 +1,195 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-20T01:24:19Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "docking-serve-d7c88bd7c",
+                "namespace": "docking-config",
+                "resourceVersion": "3183",
+                "uid": "f9507916-71d4-4dcc-b677-d30d649adc2f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-20T01:24:19Z",
+            "message": "Error creating: pods \"docking-serve-d7c88bd7c-b66fk\" is forbidden: exceeded quota: docking-quota, requested: limits.cpu=500m,limits.memory=384Mi,pods=1,requests.cpu=100m,requests.memory=128Mi, used: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi, limited: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi",
+            "metadata": {
+                "creationTimestamp": "2026-12-20T01:24:19Z",
+                "name": "docking-serve-d7c88bd7c.18f2d1c868941ccd",
+                "namespace": "docking-config",
+                "resourceVersion": "3194",
+                "uid": "932e35a0-dfb4-484e-aeb1-ec4bc74e717f"
+            },
+            "reason": "FailedCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-20T01:24:19Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "docking-serve-d7c88bd7c",
+                "namespace": "docking-config",
+                "resourceVersion": "3196",
+                "uid": "f9507916-71d4-4dcc-b677-d30d649adc2f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-20T01:24:19Z",
+            "message": "Error creating: pods \"docking-serve-d7c88bd7c-7v5fv\" is forbidden: exceeded quota: docking-quota, requested: limits.cpu=500m,limits.memory=384Mi,pods=1,requests.cpu=100m,requests.memory=128Mi, used: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi, limited: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi",
+            "metadata": {
+                "creationTimestamp": "2026-12-20T01:24:19Z",
+                "name": "docking-serve-d7c88bd7c.18f2d1c86a5c3ff7",
+                "namespace": "docking-config",
+                "resourceVersion": "3201",
+                "uid": "24495a9d-9776-4e1f-b808-68aa1947c402"
+            },
+            "reason": "FailedCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-20T01:24:20Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "docking-serve-d7c88bd7c",
+                "namespace": "docking-config",
+                "resourceVersion": "3202",
+                "uid": "f9507916-71d4-4dcc-b677-d30d649adc2f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-20T01:24:20Z",
+            "message": "Error creating: pods \"docking-serve-d7c88bd7c-g26v9\" is forbidden: exceeded quota: docking-quota, requested: limits.cpu=500m,limits.memory=384Mi,pods=1,requests.cpu=100m,requests.memory=128Mi, used: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi, limited: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi",
+            "metadata": {
+                "creationTimestamp": "2026-12-20T01:24:20Z",
+                "name": "docking-serve-d7c88bd7c.18f2d1c86b9d5324",
+                "namespace": "docking-config",
+                "resourceVersion": "3205",
+                "uid": "4a1e2881-2c1b-46d7-bc76-addf9a6c9fbf"
+            },
+            "reason": "FailedCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-20T01:24:20Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "docking-serve-d7c88bd7c",
+                "namespace": "docking-config",
+                "resourceVersion": "3202",
+                "uid": "f9507916-71d4-4dcc-b677-d30d649adc2f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-20T01:24:20Z",
+            "message": "Error creating: pods \"docking-serve-d7c88bd7c-h2jms\" is forbidden: exceeded quota: docking-quota, requested: limits.cpu=500m,limits.memory=384Mi,pods=1,requests.cpu=100m,requests.memory=128Mi, used: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi, limited: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi",
+            "metadata": {
+                "creationTimestamp": "2026-12-20T01:24:20Z",
+                "name": "docking-serve-d7c88bd7c.18f2d1c86bde6fe6",
+                "namespace": "docking-config",
+                "resourceVersion": "3206",
+                "uid": "dce8146f-ad0e-44ba-a60a-8cd9d15b43c4"
+            },
+            "reason": "FailedCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-20T01:24:20Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "docking-serve-d7c88bd7c",
+                "namespace": "docking-config",
+                "resourceVersion": "3202",
+                "uid": "f9507916-71d4-4dcc-b677-d30d649adc2f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-20T01:24:20Z",
+            "message": "Error creating: pods \"docking-serve-d7c88bd7c-s2h9j\" is forbidden: exceeded quota: docking-quota, requested: limits.cpu=500m,limits.memory=384Mi,pods=1,requests.cpu=100m,requests.memory=128Mi, used: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi, limited: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi",
+            "metadata": {
+                "creationTimestamp": "2026-12-20T01:24:20Z",
+                "name": "docking-serve-d7c88bd7c.18f2d1c86c34b22a",
+                "namespace": "docking-config",
+                "resourceVersion": "3207",
+                "uid": "51b76a48-04b4-45b2-9b4c-d2819b26d833"
+            },
+            "reason": "FailedCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-20T01:24:20Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "docking-serve-d7c88bd7c",
+                "namespace": "docking-config",
+                "resourceVersion": "3202",
+                "uid": "f9507916-71d4-4dcc-b677-d30d649adc2f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-20T01:24:20Z",
+            "message": "Error creating: pods \"docking-serve-d7c88bd7c-zssjz\" is forbidden: exceeded quota: docking-quota, requested: limits.cpu=500m,limits.memory=384Mi,pods=1,requests.cpu=100m,requests.memory=128Mi, used: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi, limited: limits.cpu=2,limits.memory=1536Mi,pods=4,requests.cpu=400m,requests.memory=512Mi",
+            "metadata": {
+                "creationTimestamp": "2026-12-20T01:24:20Z",
+                "name": "docking-serve-d7c88bd7c.18f2d1c86cccdbc2",
+                "namespace": "docking-config",
+                "resourceVersion": "3208",
+                "uid": "0463dbb5-09ed-4e71-9a36-1ae40e2508f7"
+            },
+            "reason": "FailedCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Warning"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

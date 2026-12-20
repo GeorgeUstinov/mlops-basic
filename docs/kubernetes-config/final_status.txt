@@ -1,0 +1,14 @@
+NAME                            READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/docking-serve   4/4     4            4           82s
+
+NAME                                READY   STATUS    RESTARTS   AGE
+pod/docking-serve-d7c88bd7c-8tq6r   1/1     Running   0          9s
+pod/docking-serve-d7c88bd7c-m8hch   1/1     Running   0          20s
+pod/docking-serve-d7c88bd7c-n8z8t   1/1     Running   0          9s
+pod/docking-serve-d7c88bd7c-r9fx7   1/1     Running   0          20s
+
+NAME                                  STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/docking-model   Bound    pvc-70ba25fc-3106-4d52-98e7-8bd2e17ca404   64Mi       RWO            standard       <unset>                 82s
+
+NAME                          REQUEST                                                                                         LIMIT                                           AGE
+resourcequota/docking-quota   persistentvolumeclaims: 1/1, pods: 4/4, requests.cpu: 400m/400m, requests.memory: 512Mi/512Mi   limits.cpu: 2/2, limits.memory: 1536Mi/1536Mi   82s
