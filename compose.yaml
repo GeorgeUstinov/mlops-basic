@@ -1,0 +1,47 @@
+name: docking-compose
+
+services:
+  train:
+    image: docking-train:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.train
+    volumes:
+      - model:/models
+    restart: "no"
+
+  serve:
+    image: docking-serve:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.serve
+
+    depends_on:
+      train:
+        condition: service_completed_successfully
+
+    ports:
+      - "127.0.0.1:8001:8000"
+
+    environment:
+      MODEL_PATH: /models/model.onnx
+      MODEL_VERSION: baseline-v1
+      MAX_BATCH: "64"
+
+    volumes:
+      - model:/models:ro
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).close()"
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  model:
+    name: docking-compose-model

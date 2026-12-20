@@ -1,0 +1,3 @@
+NAME                      IMAGE                 COMMAND                  SERVICE   CREATED              STATUS                      PORTS
+docking-compose-serve-1   docking-serve:local   "uvicorn mlops_basic…"   serve     About a minute ago   Up 54 seconds (healthy)     127.0.0.1:8001->8000/tcp
+docking-compose-train-1   docking-train:local   "python -m mlops_bas…"   train     About a minute ago   Exited (0) 55 seconds ago

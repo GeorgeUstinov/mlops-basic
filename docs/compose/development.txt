@@ -1,0 +1,20 @@
+serve-1  | INFO:     Will watch for changes in these directories: ['/app/src']
+serve-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+serve-1  | INFO:     Started reloader process [1] using StatReload
+serve-1  | INFO:     Started server process [8]
+serve-1  | INFO:     Waiting for application startup.
+serve-1  | INFO:     Application startup complete.
+serve-1  | INFO:     127.0.0.1:46962 - "GET /health HTTP/1.1" 200 OK
+serve-1  | INFO:     127.0.0.1:46978 - "GET /health HTTP/1.1" 200 OK
+serve-1  | INFO:     127.0.0.1:45024 - "GET /health HTTP/1.1" 200 OK
+serve-1  | INFO:     127.0.0.1:45034 - "GET /health HTTP/1.1" 200 OK
+serve-1  | INFO:     127.0.0.1:45042 - "GET /health HTTP/1.1" 200 OK
+serve-1  | WARNING:  StatReload detected changes in 'src/mlops_basic/docking/serve.py'. Reloading...
+serve-1  | INFO:     Shutting down
+serve-1  | INFO:     Waiting for application shutdown.
+serve-1  | INFO:     Application shutdown complete.
+serve-1  | INFO:     Finished server process [8]
+serve-1  | INFO:     Started server process [60]
+serve-1  | INFO:     Waiting for application startup.
+serve-1  | INFO:     Application startup complete.
+serve-1  | INFO:     127.0.0.1:33184 - "GET /health HTTP/1.1" 200 OK
